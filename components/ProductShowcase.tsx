@@ -1,15 +1,24 @@
-import prisma from '@/lib/prisma'
+
+'use client'
+
+import { useState } from 'react'
 import AddToCartButton from '@/components/AddToCartButton'
 import Image from 'next/image'
 
-export default async function ProductShowcase() {
-  const product = await prisma.product.findFirst({
-    where: { active: true },
-  })
+type Product = {
+  id: string
+  name: string
+  price: number
+  imageUrl: string
+  description: string | null
+}
+
+export default function ProductShowcase({ product }: { product: Product | null }) {
+  const [quantity, setQuantity] = useState(1)
 
   if (!product) {
     return (
-      <div className="text-center py-20 text-sky-200/60 font-light">
+      <div className="text-center py-20 text-[#2a2a2a]/60 font-light bg-[#cbcbcc]">
         No product available.
       </div>
     )
@@ -18,53 +27,96 @@ export default async function ProductShowcase() {
   return (
     <section
       id="product"
-      className="py-16 px-6 max-w-5xl mx-auto bg-[#0B132B] rounded-2xl border border-sky-900/40 shadow-xl animate-[fadeUp_0.8s_ease-out_both]"
+      className="py-24 px-6 bg-[#cbcbcc] text-[#1a1a1a]"
     >
-      <div className="grid md:grid-cols-2 gap-10 items-center">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 lg:gap-28 items-center">
+
         {/* Product Image */}
-        <div className="relative overflow-hidden rounded-xl bg-slate-100/5 border border-sky-800/30 aspect-square flex items-center justify-center group">
+        <div className="relative aspect-4/5 w-full overflow-hidden bg-[#1a1a1a]/5 group">
           <Image
             src={product.imageUrl}
             alt={product.name}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>
 
-        {/* Product Info */}
-        <div className="flex flex-col justify-between">
-          <div>
-            <span className="inline-block px-3 py-1 rounded-md bg-sky-950 text-sky-400 border border-sky-800/50 text-xs font-medium tracking-wide uppercase mb-3">
-              Featured Gear
-            </span>
-            <h2 className="text-3xl font-serif font-medium tracking-tight text-white">
+        {/* Product Information */}
+        <div className="flex flex-col justify-center max-w-md mx-auto w-full">
+
+          {/* Title and Price */}
+          <div className="text-center mb-8">
+            <h2 className="text-4xl lg:text-5xl font-sans font-semibold tracking-tight text-[#1a1a1a] mb-4 leading-tight">
               {product.name}
             </h2>
-            <p className="mt-4 text-sky-100/70 font-light text-base leading-relaxed">
-              {product.description}
-            </p>
-          </div>
 
-          <div className="mt-6 pt-6 border-t border-sky-900/40">
-            <div className="flex items-baseline gap-2 mb-4">
-              <span className="text-3xl font-serif font-medium text-white">
+            <div className="flex items-baseline justify-center gap-1">
+              <span className="text-3xl font-sans font-light text-[#1a1a1a]">
                 ${(product.price / 100).toFixed(2)}
               </span>
-              <span className="text-sm font-medium text-sky-400">CAD</span>
-            </div>
 
-            <p className="text-xs text-sky-300/40 mb-5 tracking-wide">
-              Ships from Canada · Free returns
+              <span className="text-sm font-medium text-[#1a1a1a]/50 uppercase tracking-widest ml-1">
+                CAD
+              </span>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="w-12 h-px bg-[#1a1a1a]/20 mx-auto mb-8" />
+
+          {/* Description */}
+          <p className="text-center text-[#1a1a1a]/70 font-light text-sm leading-relaxed mb-10">
+            {product.description}
+          </p>
+
+          {/* Quantity Selector */}
+          <div className="mb-8">
+            <p className="text-center text-xs text-[#1a1a1a]/50 tracking-[0.2em] uppercase mb-4 font-medium">
+              Quantity
             </p>
 
-            <AddToCartButton
-              id={product.id}
-              name={product.name}
-              price={product.price}
-              imageUrl={product.imageUrl}
-            />
+            <div className="flex items-center justify-center">
+              <div className="flex items-center justify-between w-33 px-4 py-2 border border-[#1a1a1a]/20 rounded-full bg-black/5">
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1}
+                  className="text-[#1a1a1a]/50 hover:text-[#1a1a1a] disabled:opacity-30 transition-colors text-xl"
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+
+                <span className="text-sm font-medium tabular-nums">
+                  {quantity}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  className="text-[#1a1a1a]/50 hover:text-[#1a1a1a] transition-colors text-xl"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+
+              </div>
+            </div>
           </div>
+
+          {/* Centered Add to Cart Button */}
+          <div className="flex justify-center mt-4">
+           <AddToCartButton
+             id={product.id}
+             name={product.name}
+             price={product.price}
+             imageUrl={product.imageUrl}
+             quantity={quantity}
+           />
+         </div>
+
         </div>
       </div>
     </section>

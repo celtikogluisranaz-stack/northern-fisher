@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
-import Snowfall from '@/components/Snowfall'
+import { Snowflake, Fingerprint, Settings2, PackageOpen, ArrowRight } from 'lucide-react'
 
 export default function Hero() {
   const reduce = useReducedMotion()
@@ -23,88 +23,83 @@ export default function Hero() {
     },
   }
 
+  // Icons representing the features
+  const features = [
+    { icon: Snowflake, label: 'Freeze-Proof' },
+    { icon: Fingerprint, label: 'Sensitive Design' },
+    { icon: Settings2, label: 'Easy to Operate' },
+    { icon: PackageOpen, label: 'Easy to Store' },
+  ]
+
   return (
-    <section className="relative overflow-hidden bg-[#0B132B] text-white border-b border-sky-900/30">
-      {/* ── Background image ─────────────────────────────── */}
-      <div className="absolute inset-0">
+    <section className="relative min-h-[90vh] lg:min-h-screen flex items-center overflow-hidden text-white">
+      
+      {/* ── Full-Screen Background Image ─────────────────── */}
+      <div className="absolute inset-0 z-0">
         <img
-          src="/hero-ice.jpg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover opacity-55 scale-105"
+          src="/tipupflag.jpg"
+          alt="Ice Fishing"
+          className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-[#0B132B]/60 via-[#0B132B]/80 to-[#0B132B]" />
-        <div className="absolute inset-0 bg-sky-900/20 mix-blend-multiply" />
+        {/* Overlay to ensure text remains readable over the image */}
+        <div className="absolute inset-0 bg-black/40" />
+        
+        {/* NEW: Horizontal gradient transition into the Carousel */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#11161F] z-10 pointer-events-none" />
       </div>
 
-      {/* ── Drifting fog ─────────────────────────────────── */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute -inset-x-1/4 top-1/4 h-105 bg-sky-200/5 blur-3xl rounded-full pointer-events-none"
-        animate={reduce ? {} : { x: ['-8%', '8%', '-8%'] }}
-        transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* ── Snowfall ─────────────────────────────────────── */}
-      <Snowfall />
-
-      {/* ── Vignette ─────────────────────────────────────── */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, transparent 45%, rgba(7,14,34,0.55) 100%)',
-        }}
-      />
-
-      {/* ── Content ──────────────────────────────────────── */}
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative max-w-3xl mx-auto py-28 sm:py-36 px-6 text-center"
-      >
-        <motion.h1
-          variants={item}
-          className="text-4xl sm:text-6xl font-serif font-medium tracking-tight text-white leading-tight drop-shadow-[0_2px_20px_rgba(0,0,0,0.4)]"
-        >
-          Northern Fishers
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mt-5 text-lg md:text-xl text-sky-100/80 font-light max-w-xl mx-auto leading-relaxed tracking-wide"
-        >
-          The tip-up rod that sets the hook while you warm your hands.
-        </motion.p>
-
-        <motion.p
-          variants={item}
-          className="mt-3 text-sm text-sky-300/60 tracking-wide"
-        >
-          Hardwater-tuned · Fits any standard tip-up base
-        </motion.p>
-
-        <motion.div variants={item}>
-          <a
-            href="#product"
-            className="group inline-flex items-center gap-2 mt-8 bg-orange-500 hover:bg-orange-600 text-white font-medium px-8 py-3.5 rounded-lg ring-1 ring-orange-300/20 shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-0.5"
+      {/* ── Main Content Container ───────────────────────── */}
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left Side: Text & CTA */}
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="max-w-xl"
           >
-            Shop the Rod
-            <svg
-              className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-              strokeLinecap="round" strokeLinejoin="round"
+            <motion.h1
+              variants={item}
+              className="text-5xl sm:text-6xl md:text-7xl font-sans font-medium tracking-tight leading-[1.1] mb-4"
             >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-        </motion.div>
-      </motion.div>
+              Smart Flags for <br />
+              <span className="font-semibold">Ice Fishing</span>
+            </motion.h1>
 
-      {/* ── Soft bottom fade into next section ───────────── */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t from-[#0B132B] to-transparent pointer-events-none" />
+            {/* Feature Icons (Inline with title area) */}
+            <motion.div variants={item} className="flex flex-wrap gap-3 mb-8">
+              {features.map((feature, i) => (
+                <div 
+                  key={i} 
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm font-medium text-white/90"
+                >
+                  <feature.icon className="w-4 h-4" />
+                  <span>{feature.label}</span>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.p
+              variants={item}
+              className="text-lg md:text-xl text-white/80 font-light max-w-md leading-relaxed mb-10"
+            >
+              The tip-up flag that sets the hook while you warm your hands. Built for the harshest hardwater conditions.
+            </motion.p>
+
+            {/* Action Area */}
+            <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 max-w-md">
+              <a
+                href="#product"
+                className="group inline-flex items-center justify-center gap-2 bg-[#1C2A31] hover:bg-[#111A1F] text-white font-medium px-8 py-4 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
+              >
+                Buy Now
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

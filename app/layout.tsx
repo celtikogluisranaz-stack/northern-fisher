@@ -4,6 +4,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 
+import Footer from '@/components/Footer'
+import CartProvider from '@/components/CartProvider'
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -40,7 +43,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 
       
-      <body className="min-h-full flex flex-col">{children} <Analytics /> </body>
+      <body className="min-h-full flex flex-col">
+  <CartProvider />
+
+  <main className="flex-1">
+    {children}
+  </main>
+
+  <Footer />
+
+  <Analytics />
+</body>
   
 
     </html>

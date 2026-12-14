@@ -23,7 +23,8 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
   const upcomingImages = images.filter((_, i) => i !== activeIndex)
 
   return (
-    <section className="relative h-[650px] sm:h-[800px] bg-[#11161F] overflow-hidden flex flex-col justify-end border-b border-white/5">
+    // Added -mt-[1px] to overlap slightly and prevent sub-pixel gaps
+    <section className="relative h-[650px] sm:h-[800px] bg-[#11161F] overflow-hidden flex flex-col justify-end border-b border-white/5 -mt-[1px]">
       
       {/* Full-Screen Background Image (Only shows the active image) */}
       <AnimatePresence mode="wait">
@@ -47,6 +48,9 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
           <div className="absolute inset-0 bg-linear-to-t from-[#11161F] via-[#11161F]/40 to-transparent" />
         </motion.div>
       </AnimatePresence>
+
+      {/* NEW: Horizontal gradient transition from the Hero above */}
+      <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#11161F] to-transparent z-0 pointer-events-none" />
 
       {/* Main Content Area */}
       <div className="relative z-10 w-full h-full flex flex-col justify-end pb-8 sm:pb-12">

@@ -3,23 +3,25 @@
 import { useEffect, useState } from 'react'
 import { ShoppingCart, Menu, X } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
+import Link from 'next/link'
 
 type Props = {
   onCartClick: () => void
 }
 
 const NAV_LINKS = [
-  { label: 'Shop', href: '#product' },
-  { label: 'Gear', href: '#product' },
-  { label: 'About', href: '#' },
-  { label: 'Contact', href: '#' },
+  { label: 'About', href: '/support/about' },
+  { label: 'Contact', href: '/support/contact-us' },
 ]
 
 export default function Navbar({ onCartClick }: Props) {
   const [mounted, setMounted] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  const totalItems = useCartStore((state) => state.totalItems())
+  const totalItems = useCartStore((state) => {
+  const total = state.totalItems()
+  return isNaN(total) ? 0 : total
+})
 
   useEffect(() => {
     setMounted(true)
@@ -54,38 +56,39 @@ export default function Navbar({ onCartClick }: Props) {
 
   return (
     <>
-      {/* Top bar */}
-      <nav className="sticky top-0 z-40 bg-[#0B132B]/90 backdrop-blur-md text-white px-5 sm:px-6 py-4 flex justify-between items-center border-b border-sky-900/30">
-        <a
-          href="#"
-          className="font-serif font-medium text-lg tracking-tight hover:text-sky-200 transition-colors"
-        >
-          Northern Fishers
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8 text-sm text-sky-100/70">
+      {/* Top bar - Blurry, transparent, floating style */}
+      <nav className="fixed top-0 left-0 right-0 z-40 bg-[#0B132B]/30 backdrop-blur-md text-white px-6 lg:px-12 py-5 flex justify-between items-center border-b border-white/10 transition-all">
+        
+        {/* Left: Navigation Links (Desktop) */}
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/80 w-1/3">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="relative tracking-wide hover:text-white transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full"
+              className="relative tracking-wide hover:text-white transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </a>
           ))}
         </div>
 
+        {/* Center: Logo (Absolute centered, updated font) */}
+        <Link
+           href="/"
+           className="absolute left-1/2 -translate-x-1/2 font-sans font-black text-xl tracking-[0.15em] uppercase hover:text-white/80 transition-colors">
+           Northern Fishers
+        </Link>
+
         {/* Right side: cart + mobile menu toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2 w-1/3 ml-auto">
           <button
             onClick={handleCartClick}
-            className="relative p-2 rounded-full hover:bg-sky-900/50 transition-colors duration-200"
+            className="relative p-2 rounded-full hover:bg-white/10 transition-colors duration-200"
             aria-label={`Shopping cart${mounted ? `, ${totalItems} items` : ''}`}
           >
-            <ShoppingCart className="w-6 h-6" />
+            <ShoppingCart className="w-5 h-5" />
             {mounted && totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-orange-500 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center animate-[pop_0.3s_ease-out]">
+              <span className="absolute top-0 right-0 bg-orange-500 text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center animate-[pop_0.3s_ease-out]">
                 {totalItems}
               </span>
             )}
@@ -93,7 +96,7 @@ export default function Navbar({ onCartClick }: Props) {
 
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden p-2 rounded-full hover:bg-sky-900/50 transition-colors"
+            className="md:hidden p-2 rounded-full hover:bg-white/10 transition-colors"
             aria-label="Open menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -116,8 +119,8 @@ export default function Navbar({ onCartClick }: Props) {
         }`}
       >
         {/* Takeover header */}
-        <div className="flex justify-between items-center px-5 py-4 border-b border-sky-900/40">
-          <span className="font-serif font-medium text-lg tracking-tight text-white">
+        <div className="flex justify-between items-center px-5 py-5 border-b border-sky-900/40">
+          <span className="font-sans font-black text-lg tracking-[0.15em] uppercase text-white">
             Northern Fishers
           </span>
           <button
@@ -137,7 +140,7 @@ export default function Navbar({ onCartClick }: Props) {
               href={link.href}
               onClick={() => setMenuOpen(false)}
               style={{ transitionDelay: menuOpen ? `${i * 60 + 100}ms` : '0ms' }}
-              className={`font-serif text-4xl text-white/90 hover:text-orange-400 transition-all duration-500 py-2 ${
+              className={`font-sans font-medium text-4xl text-white/90 hover:text-orange-400 transition-all duration-500 py-2 ${
                 menuOpen
                   ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-3'
