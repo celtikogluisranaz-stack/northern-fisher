@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState } from 'react'
@@ -108,14 +107,15 @@ export default function ProductShowcase({ product }: { product: Product | null }
 
           {/* Centered Add to Cart Button */}
           <div className="flex justify-center mt-4">
-           <AddToCartButton
-             id={product.id}
-             name={product.name}
-             price={product.price}
-             imageUrl={product.imageUrl}
-             quantity={quantity}
-           />
-         </div>
+            <AddToCartButton
+               id={product.id}
+               name={product.name}
+               price={product.price}
+               imageUrl={product.imageUrl}
+               quantity={quantity}
+               onAdded={() => setQuantity(1)}
+/>
+          </div>
 
         </div>
       </div>

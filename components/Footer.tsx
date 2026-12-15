@@ -64,11 +64,11 @@ export default function Footer() {
         <div>
           <h4 className="text-[#cbcbcc] font-bold tracking-widest uppercase mb-4 text-xs">Support</h4>
           <ul className="space-y-3 text-[#cbcbcc]/70">
-            <li><a href="/support/contact-us" className="hover:text-orange-500 transition-colors">Contact Us</a></li>
-            <li><a href="/support/shipping-policy" className="hover:text-orange-500 transition-colors">Shipping Policy</a></li>
-            <li><a href="/support/returns-exchanges" className="hover:text-orange-500 transition-colors">Returns & Exchanges</a></li>
-            <li><a href="/support/privacy-policy" className="hover:text-orange-500 transition-colors">Privacy Policy</a></li>
-            <li><a href="/support/terms-of-service" className="hover:text-orange-500 transition-colors">Terms of Service</a></li>
+            <li><a href="/contact-us" className="hover:text-orange-500 transition-colors">Contact Us</a></li>
+            <li><a href="/shipping-policy" className="hover:text-orange-500 transition-colors">Shipping Policy</a></li>
+            <li><a href="/returns-exchanges" className="hover:text-orange-500 transition-colors">Returns & Exchanges</a></li>
+            <li><a href="/privacy-policy" className="hover:text-orange-500 transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms-of-service" className="hover:text-orange-500 transition-colors">Terms of Service</a></li>
           </ul>
         </div>
       </div>

@@ -11,7 +11,7 @@ type Props = {
 
 const NAV_LINKS = [
   { label: 'About', href: '/support/about' },
-  { label: 'Contact', href: '/support/contact-us' },
+  { label: 'Contact', href: '/contact-us' },
 ]
 
 export default function Navbar({ onCartClick }: Props) {

@@ -24,7 +24,7 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
 
   return (
     // Added -mt-[1px] to overlap slightly and prevent sub-pixel gaps
-    <section className="relative h-[650px] sm:h-[800px] bg-[#11161F] overflow-hidden flex flex-col justify-end border-b border-white/5 -mt-[1px]">
+    <section className="relative h-dvh w-full bg-[#11161F] overflow-hidden flex flex-col justify-end border-b border-white/5 -mt-[1px]">
       
       {/* Full-Screen Background Image (Only shows the active image) */}
       <AnimatePresence mode="wait">

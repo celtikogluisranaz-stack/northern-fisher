@@ -25,6 +25,7 @@ export const useCartStore = create<CartState>()(
       items: [],
 
       addItem: (item) => {
+        console.log('[cart] addItem', item.id, item.quantity)
         const existing = get().items.find((i) => i.id === item.id)
 
         if (existing) {
@@ -49,17 +50,17 @@ export const useCartStore = create<CartState>()(
       },
 
       updateQuantity: (id, quantity) => {
-        if (quantity <= 0) {
-          get().removeItem(id)
-          return
-        }
-
-        set({
-          items: get().items.map((i) =>
-            i.id === id ? { ...i, quantity } : i
-          ),
-        })
-      },
+        console.log('[cart] updateQuantity', id, quantity)
+  set((state) => ({
+    items: state.items
+      .map((item) =>
+        item.id === id
+          ? { ...item, quantity }
+          : item
+      )
+      .filter((item) => item.quantity > 0),
+  }))
+},
 
       clearCart: () => set({ items: [] }),
 
