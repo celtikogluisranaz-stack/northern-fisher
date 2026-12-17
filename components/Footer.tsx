@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 // Custom SVG Icons for Brand accuracy
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -21,12 +23,11 @@ const FacebookIcon = ({ className }: { className?: string }) => (
 
 export default function Footer() {
   return (
-    // Changed background to deep charcoal so the #cbcbcc text is readable
     <footer className="bg-[#212530] text-[#cbcbcc] py-16 px-6 border-t border-[#cbcbcc]/10 text-sm font-sans">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
         
         {/* Brand */}
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <span className="font-sans font-black text-xl tracking-[0.15em] uppercase text-[#cbcbcc]">
             Northern Fishers
           </span>
@@ -37,21 +38,27 @@ export default function Footer() {
           {/* Social Icons */}
           <div className="flex gap-3 mt-8">
             <a 
-              href="#" 
+              href="https://instagram.com" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-2.5 bg-[#cbcbcc]/10 rounded-full text-[#cbcbcc]/70 hover:bg-orange-500 hover:text-white transition-all duration-300" 
               aria-label="Instagram"
             >
               <InstagramIcon className="w-4 h-4" />
             </a>
             <a 
-              href="#" 
+              href="https://tiktok.com" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-2.5 bg-[#cbcbcc]/10 rounded-full text-[#cbcbcc]/70 hover:bg-orange-500 hover:text-white transition-all duration-300" 
               aria-label="TikTok"
             >
               <TikTokIcon className="w-4 h-4" />
             </a>
             <a 
-              href="#" 
+              href="https://facebook.com" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-2.5 bg-[#cbcbcc]/10 rounded-full text-[#cbcbcc]/70 hover:bg-orange-500 hover:text-white transition-all duration-300" 
               aria-label="Facebook"
             >
@@ -60,15 +67,24 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Explore / Company */}
+        <div>
+          <h4 className="text-[#cbcbcc] font-bold tracking-widest uppercase mb-4 text-xs">Company</h4>
+          <ul className="space-y-3 text-[#cbcbcc]/70">
+            <li><Link href="/about" className="hover:text-orange-500 transition-colors">About Us</Link></li>
+            <li><Link href="/#product" className="hover:text-orange-500 transition-colors">Shop the Flag</Link></li>
+            <li><Link href="/contact-us" className="hover:text-orange-500 transition-colors">Contact Us</Link></li>
+          </ul>
+        </div>
+
         {/* Support */}
         <div>
           <h4 className="text-[#cbcbcc] font-bold tracking-widest uppercase mb-4 text-xs">Support</h4>
           <ul className="space-y-3 text-[#cbcbcc]/70">
-            <li><a href="/contact-us" className="hover:text-orange-500 transition-colors">Contact Us</a></li>
-            <li><a href="/shipping-policy" className="hover:text-orange-500 transition-colors">Shipping Policy</a></li>
-            <li><a href="/returns-exchanges" className="hover:text-orange-500 transition-colors">Returns & Exchanges</a></li>
-            <li><a href="/privacy-policy" className="hover:text-orange-500 transition-colors">Privacy Policy</a></li>
-            <li><a href="/terms-of-service" className="hover:text-orange-500 transition-colors">Terms of Service</a></li>
+            <li><Link href="/shipping-policy" className="hover:text-orange-500 transition-colors">Shipping & Delivery</Link></li>
+            <li><Link href="/returns-exchanges" className="hover:text-orange-500 transition-colors">Returns & Exchanges</Link></li>
+            <li><Link href="/privacy-policy" className="hover:text-orange-500 transition-colors">Privacy Policy</Link></li>
+            <li><Link href="/terms-of-service" className="hover:text-orange-500 transition-colors">Terms of Service</Link></li>
           </ul>
         </div>
       </div>

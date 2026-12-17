@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { label: 'About Us', href: '/about' },
   { label: 'Shipping & Delivery', href: '/shipping-policy' },
   { label: 'Returns & Exchanges', href: '/returns-exchanges' },
   { label: 'Contact Us', href: '/contact-us' },
@@ -179,7 +178,7 @@ export default function TermsOfServicePage() {
           </div>
 
           {/* "Need a hand?" Footer Box */}
-          <div className="mt-20 bg-black/5 p-8 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          {/* <div className="mt-20 bg-black/5 p-8 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl font-medium text-[#1a1a1a] mb-1">Need a hand?</h3>
               <p className="text-sm text-[#1a1a1a]/60 font-light">
@@ -193,7 +192,7 @@ export default function TermsOfServicePage() {
               Contact customer care
               <ChevronRight className="w-4 h-4 ml-1" />
             </Link>
-          </div>
+          </div> */}
         </div>
 
       </div>
