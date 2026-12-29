@@ -1,5 +1,6 @@
 import { requireAdmin } from '@/lib/requireAdmin'
 import  prisma  from '@/lib/prisma'
+import { revalidatePath } from 'next/cache'
 
 export default async function CarouselAdminPage() {
 
@@ -27,13 +28,23 @@ export default async function CarouselAdminPage() {
   }
 
   async function deleteImage(formData: FormData) {
-    'use server'
+  'use server'
 
-    await requireAdmin()
+  await requireAdmin()
 
-    const id = formData.get('id') as string
-    await prisma.carouselImage.delete({ where: { id } })
+  const id = formData.get('id')
+
+  if (typeof id !== 'string' || !id.trim()) {
+    return
   }
+
+  await prisma.carouselImage.deleteMany({
+    where: { id },
+  })
+
+  revalidatePath('/admin/carousel')
+  revalidatePath('/')
+}
 
   async function moveImage(formData: FormData) {
     'use server'
