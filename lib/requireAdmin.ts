@@ -3,9 +3,14 @@ import { redirect } from 'next/navigation'
 
 export async function requireAdmin() {
   const user = await currentUser()
-  const email = user?.emailAddresses[0]?.emailAddress
+  const email = user?.primaryEmailAddress
+  const verified = email?.verification?.status === 'verified'
 
-  if (!email || email !== process.env.ADMIN_EMAIL) {
+  if (
+    !email ||
+    !verified ||
+    email.emailAddress.toLowerCase() !== process.env.ADMIN_EMAIL?.toLowerCase()
+  ) {
     redirect('/')
   }
 }

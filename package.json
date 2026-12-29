@@ -26,7 +26,8 @@
     "react-dom": "19.2.8",
     "resend": "^6.28.1",
     "stripe": "^22.6.2",
-    "zustand": "^5.0.15"
+    "zustand": "^5.0.15",
+    "prisma": "7.10.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -36,7 +37,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
-    "prisma": "7.10.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5"
