@@ -50,15 +50,15 @@ The result is a dedicated online storefront built around the needs of a speciali
 
 ### Homepage
 
-![Northern Fishers homepage](./screenshots/homepage.png)
+![Northern Fishers homepage](./public/hero.png)
 
 ### Product showcase
 
-![Northern Fishers product showcase](./screenshots/product-showcase.png)
+![Northern Fishers product showcase](./public/productshowcase.png)
 
 ### Interactive carousel
 
-![Northern Fishers image carousel](./screenshots/carousel.png)
+![Northern Fishers image carousel](./public/carousel.png)
 
 ---
 
